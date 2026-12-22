@@ -1,0 +1,4 @@
+"case","area_orders","usual","seats","min_list","max_list","max_after_discount","actual_list","offer","restaurant_share","platform_share","host_pays","restaurant_invoice","restaurant_net","food_cost","labour","fee","fee_incl_tax","processing","support","platform_failure","restaurant_failure","platform_displacement","restaurant_displacement","platform_CM","restaurant_CM"
+"Quiet",30,40,4,1382,1582,1462,1482,120,85,35,1362,1397,1330.48,518.7,80,118.56,139.9,13.62,10,5,5,25,250,29.94,336.88
+"Busy",60,40,4,1382,1582,1522,1482,60,45,15,1422,1437,1368.57,518.7,80,118.56,139.9,14.22,10,5,5,25,250,49.34,374.97
+"Quiet with plain nachos",30,40,4,1481,1681,1551,1581,130,95,35,1451,1486,1415.24,553.35,80,126.48,149.25,14.51,10,5,5,25,250,36.97,377.64

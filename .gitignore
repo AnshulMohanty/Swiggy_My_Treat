@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Generated / large build outputs
+My_Treat_Offline.html
+My_Treat_MVP.zip
+
+# Old explorations
+archive/
+work/
+
+# OS / editor
+.DS_Store
+.env
+.env.*
