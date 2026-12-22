@@ -31,7 +31,7 @@ const classicLink=(hash,label,cls='')=>(hash==='#ecity'&&!local||single)?act('cl
 const ext=(href,label)=>`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
 const config={n:4,cap:2000,veg:false,strict:false,stars:false,complete:false,dine:false,person:'Anaya'};
 let route='',current=null,locked=null,picks=[],added=[],friend=null,outsideKey='',invite='',timer=0,stopMotion=()=>{},savedSeat=false;
-let findText='',category='All',menuText='',menuCategory='All',shown=12,connected=false,slide=0,finished=false;
+let findText='',category='All',menuText='',menuCategory='All',shown=12,connected=false,finished=false;
 const names=['You','Riya','Dev','Aarav','Meera','Kabir','Sai','Isha'];
 const groups=ids=>[...new Set(ids)].map(i=>[i,Treat.countOf(ids,i)]);
 const refreshInput=()=>offerInputs('ecity');
@@ -56,7 +56,7 @@ function navigation(){
   const glyph=`<svg width="40" height="40" class="logoGlyph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#ff5200"/><g transform="translate(6 6) scale(1.5)" fill="white"><path d="M12 24Q10.3 22 8 18.4c-.55-.9-.85-1.5-.75-1.75.2-.51 3.36-.72 4.32-.32.31.13.31.31.31.46l-.02 1.55a.45.45 0 1 0 .9 0v-2.88q0-.34-.35-.37c-2.54 0-5.62.13-6.08-.17C5.43 14.33 3.9 10.4 3.9 8.1a8.12 8.12 0 0 1 16.2-.91c.09 1-5.3 1.23-6.4.93q-.2-.04-.2-.28V5a.45.45 0 1 0-.9 0v3.86q0 .33.3.33h3.35c2.91 0 3.68.52 3.37 1.97C18.6 16.73 12.24 23.8 12 24Z"/></g></svg><span>My <em>Treat</em></span>`;
   const tab=(r,label)=>link(r,label,(r?route.startsWith(r):route==='')?'active':'');
   view('mast',`<div class="shell topbar">${link('',glyph,'wordmark')}
-  <nav>${tab('','Home')}${tab('deck','Deck')}${guest?'':tab('host','Host')+tab('friend','Friend')}</nav>
+  <nav>${tab('','Home')}${tab('deck','Pitch Deck')}${guest?'':tab('host','Host')+tab('friend','Friend')}</nav>
   ${guest?'<span class="trust">Private invite</span>':act('connect',icon('pin',16)+'<span>Swiggy MCP</span><i class="lamp '+(foodConnected||connected?'lit':'')+'"></i>','liveBtn','aria-label="Swiggy MCP connections"')}</div>`);
   view('foot',`<div class="shell footline"><span>My Treat &nbsp; / &nbsp; Food for Thought 2.0</span><span>Independent prototype · No orders, reservations or charges</span></div>`);
 }
@@ -119,9 +119,9 @@ window.addEventListener('resize',syncRails);
 function render(){
   queueMicrotask(syncRails);
   stopMotion();stopMotion=()=>{};navigation();
-  document.title=({'':'My Treat','host':'Plan a treat','friend':'Your invitation','deck':'Business case'})[route]||'My Treat · Host';
+  document.title=({'':'My Treat','host':'Plan a treat','friend':'Your invitation','deck':'Pitch Deck · My Treat'})[route]||'My Treat · Host';
   if(!route){view('main',homePage());stopMotion=celebrate($('scene'));return}
-  if(route==='deck'){view('main',deckPage(slide));return}
+  if(route==='deck'){stopMotion=mountPitch();return}
   if(route==='host'){view('main',discovery());return}
   if(route==='friend'){view('main',friendPage());return}
   if(route==='host/invite'){view('main',invitePage());return}
