@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Five friends ordering the priciest dishes cost ₹1,977.50 and fit a ₹2,000 budget; six friends ordering the cheapest cost ₹2,073, ₹73 over.">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Helvetica,Arial,sans-serif} .e{font-family:&quot;Apple Color Emoji&quot;,&quot;Segoe UI Emoji&quot;,&quot;Noto Color Emoji&quot;,sans-serif}</style>
+<rect width="1280" height="400" rx="28" fill="#FFFAF4"/>
+<text x="56.0" y="62.0" font-size="15" font-weight="800" fill="#BA3A00" text-anchor="start" letter-spacing="2.4">THE +1 FRIEND CLIFF</text>
+<text x="56.0" y="100.0" font-size="27" font-weight="850" fill="#181922" text-anchor="start" letter-spacing="-0.6">One extra friend breaks a ₹2,000 treat, even if everyone orders the cheapest thing.</text>
+<path d="M340.0 140V318" stroke="#E7E2DA" stroke-width="1"/>
+<text x="340.0" y="340.0" font-size="13" font-weight="600" fill="#505363" text-anchor="middle" >₹0</text>
+<path d="M530.9 140V318" stroke="#E7E2DA" stroke-width="1"/>
+<text x="530.9" y="340.0" font-size="13" font-weight="600" fill="#505363" text-anchor="middle" >₹500</text>
+<path d="M721.8 140V318" stroke="#E7E2DA" stroke-width="1"/>
+<text x="721.8" y="340.0" font-size="13" font-weight="600" fill="#505363" text-anchor="middle" >₹1,000</text>
+<path d="M912.7 140V318" stroke="#E7E2DA" stroke-width="1"/>
+<text x="912.7" y="340.0" font-size="13" font-weight="600" fill="#505363" text-anchor="middle" >₹1,500</text>
+<path d="M1103.6 140V318" stroke="#E7E2DA" stroke-width="1"/>
+<text x="1103.6" y="340.0" font-size="13" font-weight="600" fill="#505363" text-anchor="middle" >₹2,000</text>
+<text x="56.0" y="182.0" font-size="21" font-weight="850" fill="#181922" text-anchor="start" >5 friends</text>
+<text x="56.0" y="206.0" font-size="15" font-weight="500" fill="#505363" text-anchor="start" >everyone orders the priciest</text>
+<path d="M340.0 160.0H1091.0Q1095.0 160.0 1095.0 164.0V208.0Q1095.0 212.0 1091.0 212.0H340.0Z" fill="#0ca30c"/>
+<text x="1079.0" y="193.0" font-size="19" font-weight="850" fill="#FFFFFF" text-anchor="end" >✓ ₹1,977.50</text>
+<text x="929.0" y="193.0" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="end" >fits · ₹22.50 to spare</text>
+<text x="56.0" y="264.0" font-size="21" font-weight="850" fill="#181922" text-anchor="start" >6 friends</text>
+<text x="56.0" y="288.0" font-size="15" font-weight="500" fill="#505363" text-anchor="start" >everyone orders the cheapest</text>
+<path d="M340.0 242.0H1127.5Q1131.5 242.0 1131.5 246.0V290.0Q1131.5 294.0 1127.5 294.0H340.0Z" fill="#d03b3b"/>
+<text x="1115.5" y="275.0" font-size="19" font-weight="850" fill="#FFFFFF" text-anchor="end" >✕ ₹2,073</text>
+<text x="965.5" y="275.0" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="end" >₹73 over budget</text>
+<path d="M1103.6 132V322" stroke="#181922" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="1103.6" y="126.0" font-size="14" font-weight="800" fill="#181922" text-anchor="middle" >₹2,000 budget</text>
+<text x="56.0" y="376.0" font-size="13" font-weight="500" fill="#505363" text-anchor="start" >California Burrito, Electronic City · 16 regular bowls &amp; burritos at ₹279–₹329, plus a ₹66.50 Fanta each · public Swiggy listing, 22 Dec 2026, before offers</text>
+</svg>

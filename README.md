@@ -37,6 +37,24 @@ Every college birthday treat has the same plot twist. You want to say **"pick an
 
 A real Delhi student [planned exactly this](https://www.reddit.com/r/delhi/comments/1t1zt4u/birthday_treat_location/): four people, ₹2,000–2,500 budget, a lot of anxious maths. Cost-for-two estimates can't tell a host what a fifth person might order, or whether the cake is covered.
 
+## 💡 why we built this
+
+Treating your friends on your birthday is basically a campus ritual. The maths behind it is brutal, and nobody talks about it.
+
+<img src=".github/assets/cliff.svg" width="100%" alt="Five friends ordering the priciest dishes cost ₹1,977.50 and fit ₹2,000; six friends ordering the cheapest cost ₹2,073, ₹73 over.">
+
+A "cost for two" estimate can't see that cliff, so the host only finds it at the bill. We built the one thing that can: a menu that knows the **worst case** before the invite goes out.
+
+**🪦 the idea graveyard.** We killed two ideas before landing on this one.
+
+| idea | verdict |
+|---|---|
+| 🏠 **Hostel Club**: a prepaid mess replacement | ❌ It tried to prove three businesses with one experiment. Once we stopped counting hypothetical "avoided losses", the model flipped to about **−₹81 per offer**. |
+| 🛵 **Dinner Drop**: batched hostel dinner delivery | ❌ It solved dispatch before proving anyone would switch. One extra pickup or rider wipes out the margin. |
+| 🎂 **My Treat**: a guaranteed group treat at a café | ✅ One occasion and one promise, testable at a single café at the same prices. |
+
+<sub>Full reasoning in the [decision log](Decision.md).</sub>
+
 ## ✨ the fix: My Treat
 
 **One budget for the whole table. Friends choose what they love. You know the most you'll pay *before* you invite them.**
@@ -51,38 +69,73 @@ A real Delhi student [planned exactly this](https://www.reddit.com/r/delhi/comme
 
 <img src=".github/assets/stats.svg" width="100%" alt="2,514 priced dishes, 29 outlets sourced, 8 Swiggy MCP tools wired, ₹0 charged">
 
-## 📸 the glow-up gallery
+## 💸 the money engine
 
-<table>
-  <tr>
-    <td width="50%"><img src="Previews/Home.png" alt="Home"><br><sub><b>🏠 Home:</b> your treat, their pick.</sub></td>
-    <td width="50%"><img src="Previews/Host.png" alt="Host menu"><br><sub><b>🧑‍🍳 Host:</b> pick a starting menu, see the max bill live.</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="Previews/Friend.png" alt="Friend invite"><br><sub><b>🎁 Friend:</b> "pick one, it's covered" + gift-a-cake toggle.</sub></td>
-    <td width="50%"><img src="Previews/HostReview.png" alt="Host review"><br><sub><b>🧾 Review:</b> everyone's picked, ₹638 under budget.</sub></td>
-  </tr>
-</table>
+> [!IMPORTANT]
+> The discount isn't a flat coupon. It's priced **per table, per hour and per neighbourhood**, and it only appears if it leaves **both the café and Swiggy in profit**.
 
-<table>
-  <tr>
-    <td align="center" width="33%"><img src="Previews/HomeMobile.png" width="220" alt="Home on mobile"><br><sub>📱 home</sub></td>
-    <td align="center" width="33%"><img src="Previews/HostMobile.png" width="220" alt="Host on mobile"><br><sub>📱 host</sub></td>
-    <td align="center" width="33%"><img src="Previews/FriendMobile.png" width="220" alt="Friend on mobile"><br><sub>📱 friend extras</sub></td>
-  </tr>
-</table>
+<img src=".github/assets/offer-engine.svg" width="100%" alt="Offer engine: 7.5% base adjusted by demand, price-access gap, loyalty and rain; clamped, applied to the cheapest basket, capped, split 30/70 and checked against floors. Example: 9% gives ₹120 off.">
+
+### 📍 the signals: location, socio-economics, geo and weather
+
+| signal | where it comes from | what it does |
+|---|---|---|
+| 📍 **Local demand** | Orders for the same area, weekday and sitting over the previous 4 weeks | A quiet 4 pm gets a bigger offer. A packed sitting gets a smaller one. |
+| 🏙️ **Price-access gap** *(socio-economic)* | The neighbourhood's median menu price vs a campus meal reference. From 9 Bengaluru Dineout snapshots: **₹400**/person in Koramangala and **₹625** in Indiranagar, against an example **₹350** campus meal | Adds up to 1.5 pts where eating out costs more than a student's usual meal. Koramangala gets **+1.0 pt**, and Indiranagar hits the **+1.5 cap**. |
+| 🗺️ **Geolocation** | Public area-centre coordinates, e.g. Electronic City at 12.8452° N, 77.6602° E | Scopes the Swiggy MCP restaurant search and the forecast. A cake bakery must be **≤ 2 km** away and arrive **within 5 min** of the meal. |
+| 🌧️ **Weather** | Open-Meteo hourly rain probability for that sitting | Trims the offer when rain is likely. No forecast means no change. |
+| 🔁 **Loyalty** | Optional Swiggy Food MCP import of completed orders in the last 90 days | A small bonus for regulars. Opting out never costs you anything. |
+
+**🚫 what we refuse to use:** personal income, postcode wealth, phone model, your budget cap, or any demographics. The offer reacts to **the table's situation**, never to **who you are**.
+
+### 🧾 where every rupee goes
+
+<img src=".github/assets/money.svg" width="100%" alt="₹1,482 table: host ₹1,362, café ₹85, Swiggy ₹35. Swiggy's ₹118.56 fee minus offer funding, a 1% host-bill cost, support, no-show reserve and displaced orders leaves ₹29.94.">
 
 <details>
-<summary><b>👀 more screens</b> (discovery, cakes, combos, offers, funding)</summary>
+<summary><b>☕ the café's side of the same table</b></summary>
 <br>
 
-| | |
-|---|---|
-| <img src="Previews/ElectronicCity.png" alt="Electronic City discovery"><br><sub>Electronic City discovery</sub> | <img src="Previews/Cakes.png" alt="Cake options"><br><sub>Cake options</sub> |
-| <img src="Previews/Combos.png" alt="Combos"><br><sub>Starting combos</sub> | <img src="Previews/Gift.png" alt="Guest gift"><br><sub>Guest gifts the cake</sub> |
-| <img src="Previews/Offers.png" alt="Dynamic offers"><br><sub>Dynamic offers</sub> | <img src="Previews/Funding.png" alt="Funding"><br><sub>Who funds the discount</sub> |
+| Café, quiet table of 4 | ₹ |
+|---|---:|
+| Invoice (host ₹1,362 + Swiggy's ₹35 funding) | 1,397.00 |
+| ÷ 1.05 tax → revenue | 1,330.48 |
+| − food cost (35% of list) | −518.70 |
+| − labour | −80.00 |
+| − no-show reserve | −5.00 |
+| − Swiggy fee incl. 18% tax | −139.90 |
+| − regular trade it would have had anyway | −250.00 |
+| **= café keeps** | **336.88** |
 
 </details>
+
+### ⏰ same table, different hour
+
+<img src=".github/assets/sittings.svg" width="100%" alt="Discount ₹120 quiet, ₹60 busy, ₹130 with nachos. Swiggy keeps ₹29.94, ₹49.34, ₹36.97. Café keeps ₹336.88, ₹374.97, ₹377.64.">
+
+<details>
+<summary><b>📋 the full table</b></summary>
+<br>
+
+| Per attended party | Quiet | Busy | Quiet + nachos |
+|---|---:|---:|---:|
+| Local orders vs usual 40 | 30 | 60 | 30 |
+| Listed basket | ₹1,482 | ₹1,482 | ₹1,581 |
+| Café funding | ₹85 | ₹45 | ₹95 |
+| Swiggy funding | ₹35 | ₹15 | ₹35 |
+| Max on the invitation | ₹1,462 | ₹1,522 | ₹1,551 |
+| Host actually pays | ₹1,362 | ₹1,422 | ₹1,451 |
+| Swiggy fee | ₹118.56 | ₹118.56 | ₹126.48 |
+| **Swiggy keeps** | **₹29.94** | **₹49.34** | **₹36.97** |
+| **Café keeps** | **₹336.88** | **₹374.97** | **₹377.64** |
+
+</details>
+
+### 🎯 the one number the pilot has to prove: **1.65×**
+
+The same table earns Swiggy ₹49.34 with a ₹60 offer and ₹29.94 with a ₹120 offer. So the bigger offer has to bring in **1.65× as many attended tables** to pay for itself. No lift has been observed yet, so that's exactly what the pilot tests: **3 cafés, 4 weeks, 24 matched quiet windows** (12 with the offer, 12 without), and a hard rule of **zero unresolved overruns** on any host's bill.
+
+<sub>**Receipts:** [unit economics guide](My_Treat/Electronic_City.md) · [line-by-line ledger](My_Treat/Electronic_City_finance.csv) · [pricing rules + research](My_Treat/Discounts_and_MCP.md) · [19 settlement scenarios](My_Treat/Table_economics.csv) · [finance report](My_Treat_Finance.pdf) · [try the live calculator](https://anshulmohanty.github.io/Swiggy_My_Treat/#/deck)</sub>
 
 ## 🔌 Swiggy MCP: the real-data layer
 
@@ -118,30 +171,6 @@ sequenceDiagram
 
 > [!NOTE]
 > MCP features run on the **local server** (`npm start`). The live GitHub Pages demo is the static experience, so the **Check** buttons there point you to the local version. Swiggy only accepts sign-ins on approved addresses, and `localhost` is the one that works without approval.
-
-## 💸 does the math math?
-
-<table>
-  <tr>
-    <td width="55%"><img src="Previews/Deck.png" alt="Deck slide: ₹29.94 for Swiggy per attended party"></td>
-    <td>
-
-**For one quiet-hour table of four** (illustrative model):
-
-| | |
-|---|---|
-| Listed meal | ₹1,482 |
-| Host pays | **₹1,362** |
-| Café contribution | ₹336.88 |
-| **Swiggy contribution** | **₹29.94** |
-
-The real test is whether My Treat brings an **extra** group into a **quiet** slot, without just moving an order Swiggy would have got anyway.
-
-📊 [interactive deck](https://anshulmohanty.github.io/Swiggy_My_Treat/#/deck) · [finance report](My_Treat_Finance.pdf) · [why this idea](Decision.md) · [investment case](My_Treat/Investment_case.md)
-
-</td>
-  </tr>
-</table>
 
 ## 🏃 run it
 
