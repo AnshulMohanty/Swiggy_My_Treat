@@ -1,0 +1,43 @@
+<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Treat · Team research</title><link rel="stylesheet" href="lab.css"></head>
+<body><header><div class="logo"><svg width="34" height="34" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#ff5200"/><g transform="translate(6 6) scale(1.5)" fill="white"><path d="M12 24Q10.3 22 8 18.4c-.55-.9-.85-1.5-.75-1.75.2-.51 3.36-.72 4.32-.32.31.13.31.31.31.46l-.02 1.55a.45.45 0 1 0 .9 0v-2.88q0-.34-.35-.37c-2.54 0-5.62.13-6.08-.17C5.43 14.33 3.9 10.4 3.9 8.1a8.12 8.12 0 0 1 16.2-.91c.09 1-5.3 1.23-6.4.93q-.2-.04-.2-.28V5a.45.45 0 1 0-.9 0v3.86q0 .33.3.33h3.35c2.91 0 3.68.52 3.37 1.97C18.6 16.73 12.24 23.8 12 24Z"/></g></svg> Campus study</div><nav aria-label="Demo views"><a href="index.html">← Planner</a><button data-page="proof" aria-pressed="false">Research</button><button data-page="finance" aria-pressed="false">Business</button></nav></header>
+<main><section hidden id="proof"><div class="intro"><div class="upper">Public listings · 21 December 2026</div><h2>What does “for two” tell the host?</h2>
+<p>47 indexed Dineout listings across three metro districts. A rough screen for outreach. No quoted packages or guaranteed seats.</p></div>
+<div class="layout">
+<div class="card stack"><label>Neighbourhood<select id="market"><option value="Delhi">Delhi · Hudson Lane / GTB Nagar</option><option value="Bengaluru">Bengaluru · Koramangala</option><option value="Mumbai">Mumbai · Vile Parle West / Juhu</option></select></label>
+<div id="research" class="stack"></div>
+<hr><small>Calculation uses displayed cost for two × guests ÷ 2. It ignores specific dishes, fees and offers. Search terms included budget and café, so this sample cannot rank cities.</small></div>
+<div class="card stack"><b>Check live Dineout availability</b><p>Use Live Dineout in the host planner and connect to Swiggy. Times are for planning only. Each restaurant must approve prices and the separate check.</p><a href="planner.html#find">Open restaurant search →</a><hr><b>Does a host get the bill right?</b><p>Run a timed campus test with the same prices in both groups.</p><a href="study.html">Start the private campus test →</a></div></div>
+<details class="card"><summary>Inspect the source listings</summary><div id="links"></div></details></section>
+<section hidden id="finance">
+<div class="intro"><div class="upper">Bengaluru · Model only</div><h2>Who pays for ₹140 off?</h2>
+<p>Four people, cake, coolers and wedges. A four-person bill can reach ₹1,960. These sample picks cost ₹1,900. Both figures include all charges. Change the assumptions to see whether the café can offer this deal.</p></div>
+<div class="layout">
+<div class="card stack" id="controls">
+<b>Assumptions per attended table</b>
+<label>Payment cost on host spend (%)<input type="number" id="rate" step=".01" min="0" max="10" value="1"></label>
+<label>Fee before tax (₹)<input id="tableFee" type="number" value="120" min="0" max="1000"></label>
+<label>Extra discount authorised by café (₹)<input id="room" type="number" value="25" min="0" max="40"></label>
+<label>Show-up rate (%)<input type="number" id="show" min="1" max="100" value="80"></label>
+<label>Lost platform contribution (₹)<input type="number" min="0" value="25" id="displaced"></label>
+<label>Lost café contribution (₹)<input type="number" min="0" value="250" id="opportunity"></label>
+<div class="pair"><button id="publicCost">Test 2.36%</button><button id="decline">No extra funding</button><button id="restoreLab">Reset</button></div>
+</div>
+<div class="card stack"><div id="illustration" aria-live="polite" class="stack"></div><small>Guardrails apply even when everybody picks the most expensive dish. Swiggy needs at least ₹15. Café contribution must stay above a conservative ₹100 floor. A blocked offer earns no fee.</small></div>
+</div>
+<div class="intro"><div class="upper">Actual pilot inputs · Matched periods</div><h2>Test a fee with your own data</h2>
+<p>Use matched periods with equal exposure. Enter the total incremental amounts for one pilot period in rupees. Results stay on this device.</p></div>
+<div class="layout"><div class="card stack"><b>Platform inputs</b>
+<label>Attended My Treat tables<input id="attended" type="number" min="1" placeholder="Verified arrivals"></label>
+<label>All additional Swiggy costs (₹)<small>Setup, discounts, processing, support and failed bookings</small><input id="platform" type="number" min="0" placeholder="Enter costs"></label>
+<label>Lost Swiggy contribution (₹)<small>Existing Dineout and Food orders displaced</small><input id="lost" type="number" min="0" placeholder="Enter lost contribution"></label></div>
+<div class="card stack"><b>Restaurant inputs</b>
+<label>Contribution before host acquisition fee (₹)<small>After food, labour, failed bookings and meal taxes. Exclude the fee and its tax here.</small><input id="venue" type="number" placeholder="All pilot tables"></label>
+<label>Lost regular contribution (₹)<small>Walk-ins displaced and lost normal restaurant sales</small><input id="regular" type="number" min="0" placeholder="Matched control"></label>
+<label>Proposed fee per attended party (₹)<input id="fee" min="0" type="number" placeholder="Negotiated quote"></label>
+<label>Unrecoverable tax on the fee (%)<small>Use the effective rate for this venue after credits.</small><input id="feeTax" type="number" min="0" max="100" step="0.01" value="0"></label></div></div>
+<div class="card stack" id="range" aria-live="polite"></div>
+</section>
+</main>
+<footer>My Treat &nbsp; / &nbsp; Independent prototype for Food for Thought 2.0</footer>
+<script src="data.js"></script><script src="menu.js"></script><script src="lab.js"></script></body></html>

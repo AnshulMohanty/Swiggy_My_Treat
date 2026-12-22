@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-IN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Treat · Campus test</title><link rel="stylesheet" href="lab.css"></head>
+<body>
+<header><div class="logo">My Treat <span> / </span> Campus test</div><a href="lab.html">Research &amp; finances</a></header>
+<main>
+<div class="intro"><div class="upper">Private facilitator view • Bengaluru</div><h2>Can the host promise a meal?</h2>
+<p>Compare the same menu and discounts with and without the planner. Test one willing student at a time, once only. Keep this tab with the facilitator. No names, phone numbers or identifiers.</p></div>
+<div class="layout">
+<section class="card stack">
+<div class="pair"><b id="person">Participant 1</b><strong id="clock" class="big" role="timer">3:00</strong></div>
+<p>Ask how they last organised a meal for friends. Get permission before starting. Read the first question, then open the assigned menu in a new tab.</p>
+<div class="paper stack tight"><b>1 &nbsp; Start with four</b>
+<p>You’re treating four people including yourself with ₹2,000. Choose the most complete menu everyone can order freely from, with cake and a vegetarian option. What’s the most you could owe?</p></div>
+<div class="paper stack tight"><b>2 &nbsp; After they answer</b>
+<p>One friend joins. Keep all five, cake and the ₹2,000 limit. Pick the most courses you can guarantee. One guest adds small fries. What’s the maximum you owe? Who pays for the fries? Would you send this plan?</p></div>
+<label>Campus code<input id="campusCode" maxlength="25" placeholder="e.g. BLR01" autocomplete="off"></label>
+<small id="cue" role="status">Use a short campus code made of letters and numbers. The test assigns a menu at random in groups of four.</small>
+<button class="primary" id="begin">Open menu &amp; start timer ↗</button>
+<button class="primary" hidden id="stop">Stop on the final answer</button>
+<small>Return to this tab as soon as the participant finishes. Leave any timed-out answer in the results.</small>
+</section>
+<div class="stack">
+<form class="card stack" id="score" hidden>
+<h3 id="armTitle">Score the response</h3>
+<small id="elapsed"></small>
+<label>Maximum for five that the student gave (₹)<input id="maximum" type="number" min="0" step="1" max="999999" placeholder="Leave blank if unanswered"></label>
+<label class="pair">Five mains with choice, wedges, cake and a vegetarian option<input id="covered" type="checkbox"></label>
+<label class="pair">Understood the separate ₹90 extra<input id="extras" type="checkbox"></label>
+<label class="pair">Would send this invitation<input id="send" type="checkbox"></label>
+<label>Main observation<select id="observation"><option value="">No observation recorded</option><option>Confident about the limit</option><option>Missed the extra</option><option>Confused actual and maximum</option><option>Missed the fifth seat</option><option>Dislikes this menu</option><option>Prefers a phone call</option><option>Other</option></select></label>
+<small>Facilitator key • ₹1,855 with mains and a side for five. Enter the student’s own answer. Leave missing items unchecked.</small>
+<button class="primary">Record anonymous result</button>
+</form>
+<section class="card stack"><h3>Results on this device</h3>
+<div id="summary" class="stack" aria-live="polite"></div>
+<small>A success needs ₹1,855, all three checks and a response within 180 seconds. Counts include timeouts. This measures planning confidence. It cannot establish paid conversion.</small>
+<button id="download" disabled>Export CSV</button>
+<small id="save">Results live in this tab only. Download before closing or refreshing. No student answers are uploaded.</small>
+</section>
+</div></div>
+</main><footer>Independent student research • Do not include personal information in the export.</footer>
+<script src="study.js"></script></body></html>
