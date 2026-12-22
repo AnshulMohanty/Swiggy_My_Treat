@@ -21,3 +21,4 @@ work/
 # Internal notes and build output
 handoff.md
 dist/
+scout-result.json

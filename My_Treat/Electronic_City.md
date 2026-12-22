@@ -2,7 +2,7 @@
 
 Private Food for Thought 2.0 working case · 22 December 2026
 
-[Open the home page](index.html) · [Try the five-screen case](index.html#/deck) · [Check every source](Electronic_City.csv) · [Reconcile each bill](Electronic_City_finance.csv)
+[Open the home page](index.html) · [Scroll through the pitch](index.html#/deck) · [Check every source](Electronic_City.csv) · [Reconcile each bill](Electronic_City_finance.csv)
 
 ## The decision
 
@@ -17,7 +17,7 @@ This is arithmetic on a public delivery listing. It does not establish that stud
 1. On Home, change the party size to six, then return to four. Follow the three steps under **How a treat works** and press **Try this plan**. Alternatively choose **Host → California Burrito → Drinks for everyone**.
 2. Show the ₹1,462 maximum, including four cans. Open **See savings**. Set the latest order count to 60 against 40 and the offer falls from ₹120 to ₹60. Reset to 30 and update. The numbers represent comparable local sitting demand in a simulation.
 3. Select **Create invitation → Open as a friend**. Choose the fourth item, Grilled Barbeque Chicken Rice Bowl (Regular), to match the deck. Scroll to pairings or filter personal extras to ₹100 or less. Try the optional gift, billed as ₹449 plus ₹39 delivery on the friend’s side. Confirm and return to the host. Three sample picks plus this one cost the host ₹1,362.
-4. In **Deck → 04**, add plain nachos to the quoted menu. While the group is quiet, the host spends ₹89 more, Swiggy earns ₹7.03 more contribution and the restaurant earns ₹40.76 more. Remove them, switch to the busy sitting and compare the funding. All three scenarios use the same four choices.
+4. In **Pitch Deck → The math**, add plain nachos to the quoted menu. While the group is quiet, the host spends ₹89 more, Swiggy earns ₹7.03 more contribution and the restaurant earns ₹40.76 more. Remove them, switch to the busy sitting and compare the funding. All three scenarios use the same four choices.
 5. On localhost, **Check Food** compares a delivery price with its snapshot. **Check table time** checks the Dineout ID and requested time. A failed match is a useful reason to pause the real visit. The sample experience can be rehearsed offline.
 
 The direct Friend route opens a sample if no invitation is active. A real local link accepts one response for 15 minutes or until the sitting starts, whichever comes first. Other seats are explicitly simulated. A refresh clears the local draft. Hosts can adjust the sample picks on review. An invitation excludes the host’s cap and funding calculation. The host review illustrates the separate personal bill. No bank details, payment, order, reservation, inventory hold or claimed merchant agreement.

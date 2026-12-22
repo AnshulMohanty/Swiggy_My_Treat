@@ -197,7 +197,7 @@ On macOS you can also just double-click **`Start My Treat.command`**. Run the te
 2. For four people the max bill is **₹1,462**. Hit **Create invitation → Open as a friend**.
 3. Pick the fourth dish, turn on **Gift a cake**, and confirm. Then go back to the host.
 4. The host pays **₹1,362** for the four picks and drinks. The **₹488** cake sits on the friend's bill. Nothing is charged or booked.
-5. On **Deck → 04**, flip between quiet and busy sittings and toggle the shared nachos. The deck uses the same pricing functions as the app.
+5. On **Pitch Deck → The math**, flip between quiet and busy sittings and toggle the shared nachos. The deck uses the same pricing functions as the app.
 
 **Connected (local server):** open a menu and choose **Check Food** or **Check table time** for the read-only Swiggy flows.
 

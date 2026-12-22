@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import { indiaDate, oauth } from './dineout.mjs';
 
-const files = new Set(('index.html planner.html studio.css studio.js party.js story.js spark.js assets/three.min.js assets/feast.png assets/ecfood.png assets/sides.png catalog.cjs guest.html guest.js lab.html lab.js lab.css ordinary.html ordinary.js study.html study.js data.js app.js '+
+const files = new Set(('index.html planner.html studio.css studio.js party.js pitch3d.js story.js spark.js assets/three.min.js assets/feast.png assets/ecfood.png assets/sides.png catalog.cjs guest.html guest.js lab.html lab.js lab.css ordinary.html ordinary.js study.html study.js data.js app.js '+
   'site.css cake.cjs plans.js menu.js offers.js assets/extras.png assets/mark.svg assets/birthday.png assets/mains.png assets/places.png assets/dishes.png assets/Geist.woff2').split(' '));
 const types = {html:'text/html; charset=utf-8', css:'text/css', js:'text/javascript; charset=utf-8',cjs:'text/javascript; charset=utf-8',
   svg:'image/svg+xml', png:'image/png', woff2:'font/woff2'};

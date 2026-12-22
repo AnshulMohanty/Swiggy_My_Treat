@@ -20,7 +20,7 @@ function connection(app){
  };
 }
 function ui(path='/',fetch=connection(createApp(origin))){
- const {window:w}=new JSDOM(read('index.html'),{url:origin+path,runScripts:'outside-only'});
+ const {window:w}=new JSDOM(read('index.html'),{url:new URL(path,origin).href,runScripts:'outside-only'});
  const doc=w.document;
  w.scrollTo=()=>{};w.fetch=fetch;w.AbortSignal=AbortSignal;
  w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
@@ -88,19 +88,88 @@ test('Pairings and reviewed extras improve platform and restaurant outcomes, fit
  }
  assert(offered>40);
 });
-test('Deck and walkthrough agree on capacity, funding and contribution at equal exposure',async()=>{
- const {act,go,get,w}=ui('/');
+test('A single pitch page shows the complete case and compares portions without changing the host draft',async()=>{
+ const {act,go,get,click,doc,w}=ui('/');
  for(let i=0;i<4;i++){act('seats:1');await wait(0)}
  assert.equal(get('#demoSeats').textContent,'8');
+ go('deck');
+ assert.equal(get('nav .active').textContent,'Pitch Deck');
+ assert.equal(doc.querySelectorAll('.pcChapter').length,5);
+ assert.equal(doc.querySelectorAll('.pitch h1').length,1);
+ assert.equal(get('.deckNav,[data-do^="slide:"]'),null);
+ assert.match(get('#pcCapacity').textContent,/₹2,073/);
+ assert.equal(doc.querySelectorAll('.pcFit').length,0);
+ click('[data-scenario="0"]');assert.match(get('#pcCapacity').textContent,/₹1,977.50/);
+ assert.equal(doc.querySelectorAll('.pcFit').length,16);
+ click('[data-scenario="2"]');assert.match(get('#pcCapacity').textContent,/₹1,893/);
+ assert.equal(doc.querySelectorAll('.pcFit').length,4);
+ assert.equal(get('[data-scenario="2"]').getAttribute('aria-pressed'),'true');
+ assert.match(get('#pc5').textContent,/₹718.56/);
+ assert.match(get('#pc5').textContent,/₹15,281.44/);
+ assert.deepEqual([...doc.querySelectorAll('.pcChecks strong')].map(x=>x.textContent),['29','13','2']);
  go('host');assert.match(get('.setup').textContent,/8 people/);
- go('deck');assert.match(get('.slide').textContent,/₹2,073/);
- act('slide:3');assert.match(get('.slide').textContent,/₹29.94/);
- assert.match(get('.stageBox').textContent,/₹1,362/);
- act('nachos');assert.match(get('.stageBox').textContent,/₹36.97/);assert.match(get('.stageBox').textContent,/₹1,451/);act('nachos');
- act('busy:1');assert.match(get('.slide').textContent,/₹49.34/);assert.match(get('.stageBox').textContent,/₹1,422/);
- act('slide:4');assert.match(get('.slide').textContent,/₹718.56/);
  await wait(0);w.close();
 });
+test('Pitch receipt and offer changes agree with the sample ledger in place',async()=>{
+ const {get,act,input,click,doc,w}=ui('/deck');
+ const slider=get('#pcMix');
+ const check=(bill,swiggy,cafe)=>{
+   const finance=get('#pcFinance').textContent;
+   for(const n of [bill,swiggy,cafe])assert(finance.includes(n),n+' in '+finance);
+   assert.equal(get('#pcMix'),slider);
+ };
+ check('₹1,362','₹29.94','₹336.88');
+ assert.match(get('#pcHurdle').textContent,/1.65×.*₹120.*₹60/);
+ assert.match(get('#pcGain').textContent,/₹7.03/);
+ click('[data-side]');check('₹1,451','₹36.97','₹377.64');
+ assert.equal(get('[data-side]').getAttribute('aria-pressed'),'true');
+ click('[data-side]');click('[data-busy="1"]');check('₹1,422','₹49.34','₹374.97');
+ assert.equal(get('[data-busy="0"]').getAttribute('aria-pressed'),'false');
+ click('[data-busy="0"]');
+ slider.focus();
+ for(const [count,price] of ['₹1,262','₹1,312','₹1,362','₹1,412','₹1,462'].entries()){
+   input('#pcMix',count);
+   assert.equal(get('#pcQuote .pcTotal strong').textContent,price);
+   assert(get('#pcFinance').textContent.includes(price));
+   assert.equal(get('#pcQuantity').textContent,count+' of 4');
+   assert.equal(doc.activeElement,slider);
+ }
+ assert.match(get('#pcQuote').textContent,/At the quoted maximum/);
+ assert(slider.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true,cancelable:true})));
+ act('references');assert(get('#panel').open);
+ assert(get('#body a[href*="swiggy.com"]'));click('#close');
+ act('assumptions');assert.match(get('#body').textContent,/₹15/);
+ await wait(0);w.close();
+});
+test('GitHub Pages links preserve the project prefix, jump to chapters and release scroll handlers',async()=>{
+ const {go,get,doc,click,w}=ui('https://example.github.io/Swiggy_My_Treat/#/host');
+ const calls=[],frames=new Map();let seq=0;
+ w.scrollTo=(...args)=>calls.push(args);
+ w.matchMedia=()=>({matches:true});
+ w.requestAnimationFrame=fn=>{frames.set(++seq,fn);return seq};
+ w.cancelAnimationFrame=id=>frames.delete(id);
+ go('deck');
+ const url=w.location.href;
+ assert.equal(url,'https://example.github.io/Swiggy_My_Treat/#/deck');
+ assert.equal(get('.pcPrint img').src,'https://example.github.io/Swiggy_My_Treat/assets/birthday.png');
+ const sections=[...doc.querySelectorAll('.pcChapter')];
+ sections.forEach((s,i)=>s.getBoundingClientRect=()=>({top:(i-2)*900+60}));
+ click('[data-jump="3"]');
+ assert.equal(doc.activeElement,sections[2]);
+ assert.equal(calls.at(-1)[0].behavior,'auto');
+ assert.equal(w.location.href,url);
+ w.dispatchEvent(new w.Event('scroll'));
+ assert.equal(frames.size,1);
+ const cb=frames.get(seq);frames.delete(seq);cb();
+ assert.equal(get('.pcIndex [aria-current]').dataset.jump,'3');
+ click('.pcTop');assert.equal(calls.at(-1)[0].top,0);
+ w.dispatchEvent(new w.Event('scroll'));go('friend');
+ assert.equal(w.location.hash,'#/friend');
+ assert.equal(frames.size,0);
+ w.dispatchEvent(new w.Event('scroll'));assert.equal(frames.size,0);
+ await wait(0);w.close();
+});
+
 test('The tour leads to a named host, a locked price, a private dish, optional extras and a gift review',async()=>{
  const {act,go,get,w,click}=ui('/');
  act('step:2');act('startTour');

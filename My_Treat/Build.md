@@ -10,7 +10,7 @@ Open [index.html](index.html) for a direct preview using local assets. The sampl
 
 ## Electronic City
 
-Use [the current walkthrough](Electronic_City.md) for Home, Host, Friend and Deck. Local routes are `/`, `/host`, `/host/0`, `/friend` and `/deck`. Local files use `#/host` and equivalent hashes. [studio.js](studio.js) handles the two roles, [party.js](party.js) builds combinations and checks contributions, and [story.js](story.js) runs the tour and five interactive screens. [studio.test.mjs](test/studio.test.mjs) checks catalogue completeness flags, cross-tab invitations, filters, pricing and both MCP read paths. Run `node reproduce.mjs` for the [new ledger](Electronic_City_finance.csv) and [source register](Electronic_City.csv).
+Use [the current walkthrough](Electronic_City.md) for Home, Host, Friend and Pitch Deck. Local routes are `/`, `/host`, `/host/0`, `/friend` and `/deck`. Local files use `#/host` and equivalent hashes. [studio.js](studio.js) handles the two roles, [party.js](party.js) builds combinations and checks contributions, and [story.js](story.js) runs the tour and the scrolling pitch. [studio.test.mjs](test/studio.test.mjs) checks catalogue completeness flags, cross-tab invitations, filters, pricing and both MCP read paths. Run `node reproduce.mjs` for the [new ledger](Electronic_City_finance.csv) and [source register](Electronic_City.csv).
 
 ## Earlier Koramangala and Bengaluru planner
 
