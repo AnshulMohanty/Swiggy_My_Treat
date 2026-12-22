@@ -1,9 +1,13 @@
-# Dependencies
+# Dependencies and local caches
 node_modules/
+__pycache__/
+*.pyc
 
-# Generated / large build outputs
-My_Treat_Offline.html
-My_Treat_MVP.zip
+# Generated exports and local discovery results
+/dist/
+/My_Treat_Offline.html
+/My_Treat_MVP.zip
+/My_Treat/**/scout-result.json
 
 # Old explorations
 archive/
@@ -13,3 +17,7 @@ work/
 .DS_Store
 .env
 .env.*
+
+# Internal notes and build output
+handoff.md
+dist/

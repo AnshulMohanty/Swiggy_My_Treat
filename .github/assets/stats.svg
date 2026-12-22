@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="170" viewBox="0 0 1280 170" role="img" aria-label="2,514 priced dishes, 29 Bengaluru outlets, 8 Swiggy MCP tools wired, ₹0 charged">
+  <style>
+    .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .n{animation:glow 3s ease-in-out infinite}
+    .d2{animation-delay:.75s}.d3{animation-delay:1.5s}.d4{animation-delay:2.25s}
+    @keyframes glow{0%,100%{opacity:1}50%{opacity:.72}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <rect width="1280" height="170" rx="28" fill="#181922"/>
+  <g stroke="#3A3C4C" stroke-width="2">
+    <path d="M320 40V130"/><path d="M640 40V130"/><path d="M960 40V130"/>
+  </g>
+  <g class="sans" text-anchor="middle">
+    <g class="n"><text x="160" y="92" font-size="54" font-weight="900" letter-spacing="-2" fill="#FF5200">2,514</text>
+      <text x="160" y="126" font-size="16" font-weight="700" letter-spacing="1.5" fill="#CDD0DD">PRICED DISHES</text></g>
+    <g class="n d2"><text x="480" y="92" font-size="54" font-weight="900" letter-spacing="-2" fill="#FFAD7C">29</text>
+      <text x="480" y="126" font-size="16" font-weight="700" letter-spacing="1.5" fill="#CDD0DD">OUTLETS SOURCED</text></g>
+    <g class="n d3"><text x="800" y="92" font-size="54" font-weight="900" letter-spacing="-2" fill="#FFD66B">8</text>
+      <text x="800" y="126" font-size="16" font-weight="700" letter-spacing="1.5" fill="#CDD0DD">MCP TOOLS WIRED</text></g>
+    <g class="n d4"><text x="1120" y="92" font-size="54" font-weight="900" letter-spacing="-2" fill="#7EE0B0">₹0</text>
+      <text x="1120" y="126" font-size="16" font-weight="700" letter-spacing="1.5" fill="#CDD0DD">CHARGED · IT'S A DEMO</text></g>
+  </g>
+</svg>

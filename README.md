@@ -1,68 +1,237 @@
-# Swiggy My Treat
+<div align="center">
 
-A private Food for Thought 2.0 prototype for a Bengaluru student hosting a birthday. Set a ceiling, offer guests a choice, then pay for their picks. Keep the weekly plan separate until repeat demand is measured.
+<img src=".github/assets/banner.svg" width="100%" alt="My Treat: Your treat. Their pick.">
 
-[Open the standalone preview](My_Treat_Offline.html) · [Home](My_Treat/index.html) · [Host](My_Treat/index.html#/host) · [Friend](My_Treat/index.html#/friend) · [Interactive deck](My_Treat/index.html#/deck)
+### host the birthday treat. let the squad pick. never get jump-scared by the bill. 🎂
 
-## Electronic City demo
+<p>
+  <a href="https://anshulmohanty.github.io/Swiggy_My_Treat/"><img src="https://img.shields.io/badge/LIVE_DEMO-try_it_now_→-FF5200?style=for-the-badge&labelColor=181922" alt="Live demo"></a>
+  <a href="#-swiggy-mcp-the-real-data-layer"><img src="https://img.shields.io/badge/SWIGGY_MCP-Dineout_+_Food-FF5200?style=for-the-badge&labelColor=181922" alt="Swiggy MCP"></a>
+  <a href="https://anshulmohanty.github.io/Swiggy_My_Treat/#/deck"><img src="https://img.shields.io/badge/PITCH-interactive_deck-FFAD7C?style=for-the-badge&labelColor=181922" alt="Pitch deck"></a>
+</p>
+<p>
+  <img src="https://img.shields.io/badge/Food_for_Thought-2.0-BA3A00?style=flat-square" alt="Food for Thought 2.0">
+  <img src="https://img.shields.io/badge/Node.js-22+-006D4D?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 22+">
+  <img src="https://img.shields.io/badge/MCP_SDK-1.32-181922?style=flat-square" alt="MCP SDK">
+  <img src="https://img.shields.io/badge/frameworks-zero-FFD66B?style=flat-square" alt="Zero frameworks">
+  <img src="https://img.shields.io/badge/made_in-Bengaluru-FF5200?style=flat-square" alt="Made in Bengaluru">
+</p>
 
-Start with **Home → How a treat works → Try this plan** or open **Host → California Burrito → Drinks for everyone**. For four people the offline sample caps the host’s payment at ₹1,462. Choose **Create invitation → Open as a friend**. Pick the fourth dish, try the cake gift, then confirm and return to the host. The host pays ₹1,362 for the four picks and drinks. The optional ₹488 cake is on the guest’s screen. No charge or reservation occurs.
+**[🚀 Live demo](https://anshulmohanty.github.io/Swiggy_My_Treat/)** &nbsp;·&nbsp;
+**[🧑‍🍳 Host a treat](https://anshulmohanty.github.io/Swiggy_My_Treat/#/host)** &nbsp;·&nbsp;
+**[🎁 Join as a friend](https://anshulmohanty.github.io/Swiggy_My_Treat/#/friend)** &nbsp;·&nbsp;
+**[📊 Interactive deck](https://anshulmohanty.github.io/Swiggy_My_Treat/#/deck)**
 
-On **Deck → 04**, compare quiet and busy sittings and toggle the shared nachos. The same functions produce the planning and presentation figures. The five-screen web case is a working demo. First-hand campus evidence and a final submission PDF are outstanding.
+</div>
 
-- [Guide, unit economics and MCP map](My_Treat/Electronic_City.md) · [29 outlet sources](My_Treat/Electronic_City.csv) · [Ledger](My_Treat/Electronic_City_finance.csv)
-- [Home](Previews/Home.png) · [Phone](Previews/HomeMobile.png) · [Discovery](Previews/ElectronicCity.png) · [Host](Previews/Host.png) · [Guest](Previews/Friend.png) · [Personal extras](Previews/FriendMobile.png) · [Final bill](Previews/HostReview.png) · [Deck](Previews/Deck.png) · [Artwork](My_Treat/Art_direction.md)
+<br>
 
-The catalogue contains 2,514 priced entries. Sixteen listings reconcile to their source counts and thirteen are partial. The delivery and directory snapshots can differ from today's in-restaurant bill. Dineout references are separate. Two known delivery kitchens support menu exploration only. Prices and ratings are dated. Discounts, bakery windows, group economics and seats are illustrative.
+## 🫠 the problem, in one group chat
 
-**Connected demo** — double-click [Start My Treat.command](Start%20My%20Treat.command) or use the commands below. Local routes are [home](http://localhost:42568/), [host](http://localhost:42568/host), [friend](http://localhost:42568/friend) and [deck](http://localhost:42568/deck). Open a menu and choose **Check Food** or **Check table time** for the read-only Swiggy workflows. In file mode the same screens use hash links. Live accounts and cross-tab invites require the local server.
+> **you:** guys it's my bday, treat's on me 🥳 order whatever<br>
+> **friend 1:** fr?? 😳<br>
+> **friend 2:** *orders the ₹600 platter*<br>
+> **you, at the bill:** 🧍
 
-## Earlier neighbourhood planner
+Every college birthday treat has the same plot twist. You want to say **"pick anything, it's on me"**, but you have **₹2,000 and four friends**, and no menu tells you what the table will actually cost until it's too late.
 
-Choose [Other neighbourhoods](My_Treat/planner.html) for the nine-restaurant planner, the campus comparison and the separate Truffles Koramangala model. The following working report and examples refer to that model.
+A real Delhi student [planned exactly this](https://www.reddit.com/r/delhi/comments/1t1zt4u/birthday_treat_location/): four people, ₹2,000–2,500 budget, a lot of anxious maths. Cost-for-two estimates can't tell a host what a fifth person might order, or whether the cake is covered.
 
-[Financial report](My_Treat_Finance.pdf) · [Change the assumptions](My_Treat/lab.html#finance) · [Business case and sources](My_Treat/Investment_case.md)
+## ✨ the fix: My Treat
 
-### Test the earlier dynamic offers
+**One budget for the whole table. Friends choose what they love. You know the most you'll pay *before* you invite them.**
 
-Choose **Truffles → How this was calculated**. Change the latest area order count from 30 to 60 with the usual count at 40, then select **Update offers**. The demo discount moves from ₹140 to ₹75. The no-cake maximum changes from ₹1,440 to ₹1,505. Reset before trying the examples below. **Offers** also accepts weekly area totals, a campus meal reference, order frequency and an optional forecast from Open-Meteo. The initial inputs are examples.
+<img src=".github/assets/flow.svg" width="100%" alt="Step 1: set the cap. Step 2: friends pick. Step 3: pay actual picks.">
 
-[Offer preview](Previews/Offers.png) · [Pricing logic, research and Swiggy MCP walkthrough](My_Treat/Discounts_and_MCP.md) · [Ten pricing scenarios](My_Treat/Offer_scenarios.csv) · [Break-even comparison on page 8](My_Treat_Finance.pdf#page=8)
+- 🧮 **Worst-case-proof.** The app prices the table as if everyone orders the most expensive covered dish, so the max bill is a promise, not a guess.
+- 🤫 **Budget stays private.** Friends only see what's covered. Nobody sees the number.
+- 🎂 **Cake drama handled.** A friend can gift the cake on their *own* bill, and it never eats your budget.
+- 🧾 **Pay for reality.** You pay for what was actually picked. In the demo, ₹100 comes back from the original max.
+- 🚫 **No-fit = no invite.** If the menu can't fit the budget, the app says so before anyone gets their hopes up.
 
-### Try the Koramangala example
+<img src=".github/assets/stats.svg" width="100%" alt="2,514 priced dishes, 29 outlets sourced, 8 Swiggy MCP tools wired, ₹0 charged">
 
-Open **Help** for five scenarios. Use **A friend brings the cake** to jump to the guest switch.
+## 📸 the glow-up gallery
 
-1. Start at ₹2,000 for four. Choose **Truffles → Party spread → Preview invite**. The host has a ₹1,440 maximum without cake. Select the chicken burger and the sample picks total ₹1,380.
-2. On the guest menu, turn on **Gift a cake** before confirming. The strawberry cake costs the guest ₹449 plus ₹39 delivery. Only the guest pays this ₹488. The host can spend up to ₹620 on extras, or leave the balance untouched.
-3. Try adding **Brownie bites** and **Paneer tikka**. The host total becomes ₹1,735. Under **Review café checks**, try the bakery delay to see acceptance blocked.
-4. For the other payer, return to the planner and turn on **I’ll buy cake → Change cake**. Choose Strawberry cream. The host maximum becomes ₹1,928. The same guest choices bring the host bill to ₹1,868. The guest cannot add a duplicate cake.
-5. The original ₹1,960 maximum uses the restaurant’s own ₹520 chocolate cake. Use **Help → Four at Truffles** for this version. The finance report compares all cases on page 7.
+<table>
+  <tr>
+    <td width="50%"><img src="Previews/Home.png" alt="Home"><br><sub><b>🏠 Home:</b> your treat, their pick.</sub></td>
+    <td width="50%"><img src="Previews/Host.png" alt="Host menu"><br><sub><b>🧑‍🍳 Host:</b> pick a starting menu, see the max bill live.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="Previews/Friend.png" alt="Friend invite"><br><sub><b>🎁 Friend:</b> "pick one, it's covered" + gift-a-cake toggle.</sub></td>
+    <td width="50%"><img src="Previews/HostReview.png" alt="Host review"><br><sub><b>🧾 Review:</b> everyone's picked, ₹638 under budget.</sub></td>
+  </tr>
+</table>
 
-All bakeries, routes, fulfilment terms, delivery times and prices are simulations. The nine original restaurants use separate route fixtures. Electronic City uses a shared simulated delivery zone. The guest toggle appears when at least one cake qualifies and the host did not select one.
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="Previews/HomeMobile.png" width="220" alt="Home on mobile"><br><sub>📱 home</sub></td>
+    <td align="center" width="33%"><img src="Previews/HostMobile.png" width="220" alt="Host on mobile"><br><sub>📱 host</sub></td>
+    <td align="center" width="33%"><img src="Previews/FriendMobile.png" width="220" alt="Friend on mobile"><br><sub>📱 friend extras</sub></td>
+  </tr>
+</table>
 
-## Run the connected version locally
+<details>
+<summary><b>👀 more screens</b> (discovery, cakes, combos, offers, funding)</summary>
+<br>
 
-On macOS double-click [Start My Treat.command](Start%20My%20Treat.command). Alternatively, from this directory with Node 22 or newer, run the following. Skip the install line if the dependencies are already present.
+| | |
+|---|---|
+| <img src="Previews/ElectronicCity.png" alt="Electronic City discovery"><br><sub>Electronic City discovery</sub> | <img src="Previews/Cakes.png" alt="Cake options"><br><sub>Cake options</sub> |
+| <img src="Previews/Combos.png" alt="Combos"><br><sub>Starting combos</sub> | <img src="Previews/Gift.png" alt="Guest gift"><br><sub>Guest gifts the cake</sub> |
+| <img src="Previews/Offers.png" alt="Dynamic offers"><br><sub>Dynamic offers</sub> | <img src="Previews/Funding.png" alt="Funding"><br><sub>Who funds the discount</sub> |
 
-```sh
-cd My_Treat
-npm ci --ignore-scripts
-npm start
+</details>
+
+## 🔌 Swiggy MCP: the real-data layer
+
+The app can do the budget maths by itself. Only **Swiggy** knows whether a restaurant is listed, whether it serves that dish today, and whether a table is actually free. So My Treat talks to Swiggy through the **Model Context Protocol (MCP)**, signed in as the user, using the official `@modelcontextprotocol/sdk`.
+
+| Where in the app | Swiggy MCP tools | What it unlocks |
+|---|---|---|
+| **Check table time** | `search_restaurants_dineout` · `get_restaurant_details` · `get_available_slots` | Real Dineout listing, its offers, and open time slots for your party's date |
+| **Check Food** | `search_restaurants` · `get_restaurant_menu` · `search_menu` | Compares the saved menu against live dishes, prices and stock |
+| **Import recent orders** | `get_addresses` · `get_food_orders` | Counts your completed orders in the last 90 days to tune the offer |
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant H as 🧑‍🍳 Host (browser)
+    participant S as 🟠 My Treat server
+    participant SW as Swiggy MCP
+    H->>S: Connect Swiggy
+    S->>SW: OAuth 2.1 + PKCE
+    SW-->>H: Sign in on Swiggy (phone + OTP)
+    H->>S: Check table time
+    S->>SW: search_restaurants_dineout
+    S->>SW: get_available_slots
+    SW-->>S: listings, deals, open slots
+    S-->>H: only what the screen needs ✅
 ```
 
-Open [localhost:42568](http://localhost:42568/). Use **Swiggy MCP → Open Swiggy Dineout → Connect Swiggy** to try authenticated search and available times. Complete sign-in only on Swiggy. The server also enables a one-use guest link on this computer. Stop with Control+C.
+**Built safe by default 🔒**
+- **Read-only.** There's no booking, no checkout, no payment and no coupon redemption.
+- **Tokens stay on the server.** They're held in memory, and the browser only gets an HttpOnly session cookie.
+- **No free-form forwarding.** Only allow-listed tools are ever called.
+- **Order history never reaches the browser.** Only a count does. Addresses become opaque keys, and the Food connection closes after the count.
 
-In the earlier planner, Dineout MCP reads listings, published deal terms, covers and availability. The selected slot and deal are checked again before invitation and simulated acceptance. The connected planner uses a sample list-price menu and credits ₹0 of unverified offers. It cannot establish a final Swiggy bill. **Offers → Import recent orders** separately authorises Swiggy Food to count recent completed orders. It reads at most 15 past orders across addresses, so the count can be incomplete. No booking, payment, coupon redemption or café endorsement is implied.
+> [!NOTE]
+> MCP features run on the **local server** (`npm start`). The live GitHub Pages demo is the static experience, so the **Check** buttons there point you to the local version. Swiggy only accepts sign-ins on approved addresses, and `localhost` is the one that works without approval.
 
-The SDK and weather paths have been exercised with simulated responses. Live account sign-in and external forecast access remain unverified in the build environment.
+## 💸 does the math math?
 
-## Check the evidence
+<table>
+  <tr>
+    <td width="55%"><img src="Previews/Deck.png" alt="Deck slide: ₹29.94 for Swiggy per attended party"></td>
+    <td>
 
-- [Build and test guide](My_Treat/Build.md) and [decision history](Decision.md)
-- [Bengaluru venue and dish sources](My_Treat/Bengaluru_sources.csv) and [19 financial scenarios](My_Treat/Table_economics.csv)
-- [Timed campus test](My_Treat/study.html), [protocol](My_Treat/Fieldwork.md) and [comparison menu](My_Treat/ordinary.html)
+**For one quiet-hour table of four** (illustrative model):
 
-[Desktop](Previews/Desktop.png) · [Mobile](Previews/Mobile.png) · [Combos](Previews/Combos.png) · [Guest](Previews/Guest.png) · [Cake options](Previews/Cakes.png) · [Guest gift](Previews/Gift.png) · [Bill](Previews/Review.png) · [Funding](Previews/Funding.png)
+| | |
+|---|---|
+| Listed meal | ₹1,482 |
+| Host pays | **₹1,362** |
+| Café contribution | ₹336.88 |
+| **Swiggy contribution** | **₹29.94** |
 
-No first-hand campus results or merchant agreements have been recorded. The [official challenge](https://www.foodforthoughtchallenge.in/) asks for campus evidence. Keep materials private under the competition's publication rules. The brief specifies a business PDF of up to five slides and an accessible prototype video link. The [entry form](https://tally.so/r/o9RLeO) lists 22 December 2026 at 11:59 pm IST. This working financial report is for the team only.
+The real test is whether My Treat brings an **extra** group into a **quiet** slot, without just moving an order Swiggy would have got anyway.
+
+📊 [interactive deck](https://anshulmohanty.github.io/Swiggy_My_Treat/#/deck) · [finance report](My_Treat_Finance.pdf) · [why this idea](Decision.md) · [investment case](My_Treat/Investment_case.md)
+
+</td>
+  </tr>
+</table>
+
+## 🏃 run it
+
+**Just want to see it?** Open the **[live demo](https://anshulmohanty.github.io/Swiggy_My_Treat/)**. No install needed.
+
+**Want the full thing with Swiggy MCP?**
+
+```sh
+git clone https://github.com/AnshulMohanty/Swiggy_My_Treat.git
+cd Swiggy_My_Treat/My_Treat
+npm ci --ignore-scripts
+npm start          # → http://localhost:42568
+```
+
+On macOS you can also just double-click **`Start My Treat.command`**. Run the tests with `npm test`.
+
+<details>
+<summary><b>🎬 demo script</b> (the exact clicks for a walkthrough)</summary>
+<br>
+
+**Electronic City (main demo)**
+
+1. **Home → How a treat works → Try this plan**, or **Host → California Burrito → Drinks for everyone**.
+2. For four people the max bill is **₹1,462**. Hit **Create invitation → Open as a friend**.
+3. Pick the fourth dish, turn on **Gift a cake**, and confirm. Then go back to the host.
+4. The host pays **₹1,362** for the four picks and drinks. The **₹488** cake sits on the friend's bill. Nothing is charged or booked.
+5. On **Deck → 04**, flip between quiet and busy sittings and toggle the shared nachos. The deck uses the same pricing functions as the app.
+
+**Connected (local server):** open a menu and choose **Check Food** or **Check table time** for the read-only Swiggy flows.
+
+**Earlier Koramangala planner:** open [Other neighbourhoods](My_Treat/planner.html).
+
+1. Start at ₹2,000 for four, then **Truffles → Party spread → Preview invite**. The no-cake max is ₹1,440, and the sample picks total ₹1,380.
+2. Turn on **Gift a cake**. The guest pays ₹449 + ₹39 delivery = ₹488.
+3. Add **Brownie bites** and **Paneer tikka**. The host total becomes ₹1,735.
+4. To test offers, go to **Truffles → How this was calculated** and change area orders from 30 to 60. The discount moves from ₹140 to ₹75.
+
+</details>
+
+<details>
+<summary><b>🗂️ what's inside</b></summary>
+<br>
+
+```text
+Swiggy_My_Treat/
+├── My_Treat/                  # the app
+│   ├── index.html             # home · host · friend · deck (hash routes)
+│   ├── studio.js  party.js    # main experience + invite logic
+│   ├── plans.js   menu.js     # worst-case pricing + menus
+│   ├── offers.js  cake.cjs    # dynamic offers + cake routing
+│   ├── catalog.cjs            # 2,514 priced dishes across 29 outlets
+│   ├── planner.html  lab.html # earlier planner + finance calculator
+│   ├── server/                # Node server + Swiggy MCP adapters
+│   │   ├── dineout.mjs        #   OAuth + Dineout tools
+│   │   └── frequency.mjs      #   Food tools + order-count privacy
+│   ├── test/                  # node --test suites (UI, MCP, studio)
+│   └── *.md / *.csv           # research, sources, unit economics
+├── Previews/                  # screenshots
+├── My_Treat_Finance.pdf       # financial report
+├── Decision.md                # why this idea won the internal shootout
+└── Start My Treat.command     # one-click local launch (macOS)
+```
+
+**Receipts:** [build & test guide](My_Treat/Build.md) · [Electronic City guide + MCP map](My_Treat/Electronic_City.md) · [29 outlet sources](My_Treat/Electronic_City.csv) · [ledger](My_Treat/Electronic_City_finance.csv) · [pricing + MCP walkthrough](My_Treat/Discounts_and_MCP.md) · [19 financial scenarios](My_Treat/Table_economics.csv) · [campus test protocol](My_Treat/Fieldwork.md) · [art direction](My_Treat/Art_direction.md)
+
+</details>
+
+## 🛣️ roadmap
+
+- [x] Worst-case budget guarantee for the whole table
+- [x] Private invite → friend picks → host review
+- [x] Guest-paid cake gifting + personal extras
+- [x] Swiggy Dineout + Food MCP integration (read-only, local)
+- [x] Interactive business-case deck wired to the same maths
+- [ ] Campus test: same prices, plain menu vs My Treat
+- [ ] Swiggy MCP production access → hosted sign-in
+- [ ] One café pilot with separate checks
+- [ ] AI host assistant: *"plan a treat for 4 under ₹2,000"* over MCP
+
+## ⚠️ real talk
+
+This is an **independent student prototype** for Swiggy's **Food for Thought 2.0** challenge. It isn't affiliated with or endorsed by Swiggy. **No orders, reservations or payments happen.** Menu prices and ratings are a dated snapshot, and discounts, bakery windows, seats and group economics are illustrative. Campus results and merchant agreements are still to be collected.
+
+<div align="center">
+<br>
+
+made in Bengaluru with 🧡 and way too much cold coffee
+
+by [**@AnshulMohanty**](https://github.com/AnshulMohanty)
+
+<sub><a href="#">↑ back to top</a></sub>
+
+</div>

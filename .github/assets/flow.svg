@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="How a treat works: 1 set the cap, 2 friends pick, 3 pay for actual picks">
+  <style>
+    .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .emoji{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+    .dash{stroke-dasharray:6 8;animation:march 1s linear infinite}
+    @keyframes march{to{stroke-dashoffset:-14}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#181922" flood-opacity=".10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#FF5200"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="300" rx="28" fill="#FFFAF4"/>
+
+  <path class="dash" d="M394 150H446" stroke="#FF5200" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path class="dash" d="M834 150H886" stroke="#FF5200" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <g class="card" filter="url(#sh)">
+    <rect x="34" y="34" width="356" height="232" rx="22" fill="#FFFFFF"/>
+    <rect x="34" y="34" width="356" height="8" rx="4" fill="#FF5200"/>
+    <text class="sans" x="62" y="92" font-size="15" font-weight="800" letter-spacing="2" fill="#BA3A00">STEP 01</text>
+    <text class="emoji" x="356" y="98" font-size="40" text-anchor="end">💰</text>
+    <text class="sans" x="62" y="136" font-size="32" font-weight="900" letter-spacing="-1" fill="#181922">Set the cap</text>
+    <text class="sans" x="62" y="176" font-size="17" fill="#505363">₹2,000 for 4. The app assumes</text>
+    <text class="sans" x="62" y="200" font-size="17" fill="#505363">everyone orders the priciest dish.</text>
+    <text class="sans" x="62" y="240" font-size="19" font-weight="800" fill="#006D4D">Max bill ₹1,462 ✓</text>
+  </g>
+
+  <g class="card c2" filter="url(#sh)">
+    <rect x="462" y="34" width="356" height="232" rx="22" fill="#FFFFFF"/>
+    <rect x="462" y="34" width="356" height="8" rx="4" fill="#FF5200"/>
+    <text class="sans" x="490" y="92" font-size="15" font-weight="800" letter-spacing="2" fill="#BA3A00">STEP 02</text>
+    <text class="emoji" x="784" y="98" font-size="40" text-anchor="end">🎁</text>
+    <text class="sans" x="490" y="136" font-size="32" font-weight="900" letter-spacing="-1" fill="#181922">Friends pick</text>
+    <text class="sans" x="490" y="176" font-size="17" fill="#505363">Any covered dish, no budget shown.</text>
+    <text class="sans" x="490" y="200" font-size="17" fill="#505363">Extras and cake go on their own bill.</text>
+    <text class="sans" x="490" y="240" font-size="19" font-weight="800" fill="#006D4D">Zero awkward maths 🤫</text>
+  </g>
+
+  <g class="card c3" filter="url(#sh)">
+    <rect x="890" y="34" width="356" height="232" rx="22" fill="#181922"/>
+    <rect x="890" y="34" width="356" height="8" rx="4" fill="#FF5200"/>
+    <text class="sans" x="918" y="92" font-size="15" font-weight="800" letter-spacing="2" fill="#FFAD7C">STEP 03</text>
+    <text class="emoji" x="1212" y="98" font-size="40" text-anchor="end">🧾</text>
+    <text class="sans" x="918" y="136" font-size="32" font-weight="900" letter-spacing="-1" fill="#FFFAF4">Pay actual picks</text>
+    <text class="sans" x="918" y="176" font-size="17" fill="#CDD0DD">Host pays for what was chosen,</text>
+    <text class="sans" x="918" y="200" font-size="17" fill="#CDD0DD">not the worst case.</text>
+    <text class="sans" x="918" y="240" font-size="19" font-weight="800" fill="#FFAD7C">₹1,362 · ₹638 under budget</text>
+  </g>
+</svg>
